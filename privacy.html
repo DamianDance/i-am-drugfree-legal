@@ -59,10 +59,10 @@
   <main>
     <section class="card">
       <h1>I Am DrugFree Privacy Policy</h1>
-      <p class="muted">Last updated: August 15, 2026</p>
+      <p class="muted">Last updated: September 22, 2026</p>
 
       <h2>Overview</h2>
-      <p>This notice covers the I Am DrugFree app and the website at drugfree.app. The app is designed around local storage. It does not require an account, does not include ads, does not include analytics SDKs, and does not use cloud sync for the core tracker.</p>
+      <p>This notice covers the I Am DrugFree app and the website at drugfree.app. The core tracker is designed around local storage. It does not require an account, does not include ads or analytics SDKs, and does not use cloud sync. The optional Sober Coach uses Google Gemini online, as explained below; it is not an on-device or Apple Private Cloud Compute service.</p>
 
       <h2>Controller and contact</h2>
       <p>The controller is Damian Witkowski, Rüttenscheider Str. 323, 45131 Essen, Germany. Email: <a href="mailto:d.witko@icloud.com">d.witko@icloud.com</a>.</p>
@@ -71,7 +71,19 @@
       <p>The app may store recovery data locally on your device, including your recovery focus, quit date and time, personal reasons, daily cost and time estimates, reminder settings, optional privacy lock setting, optional profile image, daily check-ins, mood, craving level, trigger tags, urge logs, journal entries, relapse or reset history, rewards, saved money, and saved time.</p>
 
       <h2>Local storage</h2>
-      <p>Recovery data is stored locally using Apple platform storage such as SwiftData and AppStorage. The developer does not receive this recovery data from the app as part of normal use.</p>
+      <p>Recovery data is stored locally using Apple platform storage such as SwiftData and AppStorage. It is not automatically uploaded by the core tracker. Information you choose to write in Sober Coach is processed online as described below.</p>
+
+      <h2>Optional Sober Coach: Google Gemini</h2>
+      <p>Sober Coach is an optional AI conversation feature for adults aged 18 and over. In version 1.9 and later, cloud processing is off until you explicitly agree in the Cloud AI privacy dialog. Agreeing does not itself send a message: you must then tap Send. You may decline and continue using the rest of the app and its human-support links.</p>
+      <p>When you send a message, it travels over HTTPS to <code>drugfree.app/api/sober-coach</code>, operated for us on Cloudflare infrastructure. The service forwards your message and up to 12 recent chat messages (including previous AI replies) to Google's Gemini API to generate a relevant response. The request also includes your response-language setting. Chat content can include sensitive recovery or health information if you write it. Do not include information about other people without their permission.</p>
+      <p>Version 1.9 and later do not automatically send your journal, recovery profile, reasons, quit date, contacts, or photos to the coach service. Older coach versions may also send selected recovery context to our endpoint; please update before using the coach. Our current Gemini handler does not use that extra context in its model request.</p>
+      <p>The recipients are the app operator, Cloudflare as the hosting and delivery provider, and Google as the AI provider. Technical request information, such as IP address, request time, app version and response status, may be processed to deliver and secure the service. The coach handler does not intentionally write chat contents to an application database or application logs; this does not mean that hosting or AI providers never retain data.</p>
+      <p>To prevent abuse and uncontrolled AI costs, the service stores request counters and a daily-changing, secret-keyed pseudonym derived from the network IP address. Raw IP addresses and chat content are not stored in these quota counters. The per-network counters expire after at most two days and are removed during subsequent accepted requests; global aggregate counters contain no chat content or network identifier. These necessary security measures may limit access even after consent.</p>
+      <p>The basis for optional chat processing is your consent under Article 6(1)(a) GDPR and, where your chat includes health or other special-category information, your explicit consent under Article 9(2)(a) GDPR. Technical processing necessary for service security may also rely on Article 6(1)(f) GDPR. The providers may process information outside the EEA under their applicable data-processing terms and transfer safeguards.</p>
+      <p>Google's <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> explain its processing rules. Under its paid-service terms, Google does not use prompts and replies to improve its products, but may retain them for a limited period for abuse prevention and required legal disclosures. This is not a promise of zero retention or immediate deletion. See also <a href="https://policies.google.com/privacy">Google's privacy policy</a>, Google's linked data-processing addendum, and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+      <p>You can withdraw permission at any time using the cloud/privacy button in Sober Coach and choosing Withdraw consent. This stops new coach requests and cancels any request still running in the app where possible. It cannot undo information already transmitted or automatically delete provider-held records. Withdrawal does not affect the lawfulness of processing before withdrawal. Contact us using the details above for access or deletion requests relating to online processing; we will assist according to applicable law and the providers' capabilities.</p>
+      <p>Your consent version, time of consent, and adult confirmation are stored on the device; we do not ask for your birth date. Chat history is also stored on the device and can be cleared with the coach's trash button. Clearing local history is separate from withdrawing consent and does not erase records already held by a provider.</p>
+      <p>AI replies can be wrong. Sober Coach provides general recovery support, not medical advice, diagnosis, treatment, therapy, or emergency monitoring. Do not rely on it for medical or safety-critical decisions.</p>
 
       <h2>No account, analytics, ads, or tracking</h2>
       <p>The app does not create user accounts, does not use third-party advertising, does not use analytics SDKs, and does not track you across apps or websites. The separate website analytics described below only runs after website consent and does not receive app recovery data.</p>
@@ -98,10 +110,10 @@
       <p>You can delete local recovery data from inside the app where the deletion option is provided, or by deleting the app from your device. Deleting the app removes the app's local data from that device according to iOS behavior.</p>
 
       <h2>Children</h2>
-      <p>The app is not directed to children under 13. The app does not knowingly collect personal information from children.</p>
+      <p>The app is not directed to children under 13. The Google Gemini Sober Coach is available only to adults aged 18 and over and requires an adult confirmation before consent can be given. The other features do not require enabling the coach. Contact us if you believe a child has submitted information through the coach.</p>
 
       <h2>Retention and your rights</h2>
-      <p>On-device recovery data remains until you delete it in the app or remove the app, subject to iOS behavior. Website consent records expire after 180 days or are replaced when you change your choice. Website analytics data is retained according to the configured Google Analytics retention controls.</p>
+      <p>On-device recovery data remains until you delete it in the app or remove the app, subject to iOS behavior. The coach consent record remains until withdrawal, removal of the app's data, or replacement by a new consent revision. Online coach processing and provider retention are described above. Website consent records expire after 180 days or are replaced when you change your choice. Website analytics data is retained according to the configured Google Analytics retention controls.</p>
       <p>Depending on applicable law, you may request access, correction, deletion, restriction, portability, or objection and may withdraw consent at any time. You can also complain to a competent supervisory authority. In North Rhine-Westphalia, this is the <a href="https://www.ldi.nrw.de/">State Commissioner for Data Protection and Freedom of Information North Rhine-Westphalia</a>.</p>
 
       <h2>Medical and emergency disclaimer</h2>
